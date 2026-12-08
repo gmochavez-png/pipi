@@ -12,7 +12,7 @@
       id: "sopa",
       title: "Sopa de letras",
       emoji: "🔤",
-      desc: "Busca las palabras",
+      desc: "Encuentra 5 palabras escondidas",
       color: "#5cb6ff",
       color2: "#1a66e8",
       icon: "grid",

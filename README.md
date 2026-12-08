@@ -36,11 +36,9 @@ El menú está ordenado por **temas**, cada uno con su color, y cada tema tiene 
 
 ### 🧩 Juegos
 - Sección **Juegos** con su propio menú (se agregan más juegos en `js/games.js`).
-- **Sopa de letras**: cuadrícula de 6×6 con letras grandes y 4 palabras cortas
-  de "Las palabras" (sol, luna, gato, perro…). Las palabras van solo de
-  izquierda a derecha ➡️ o de arriba hacia abajo ⬇️.
+- **Sopa de letras**: cuadrícula de 7×7 con letras grandes y 5 palabras por partida (de 3 a 7 letras), sacadas de una lista propia de 57 palabras: animales, frutas, comidas, transportes, naturaleza y cosas (ratón, jirafa, sandía, cohete, tijeras…). Las palabras van solo de izquierda a derecha ➡️ o de arriba hacia abajo ⬇️.
   - Se juega **arrastrando el dedo** o **tocando la primera y la última letra**.
-  - Cada palabra de la lista tiene su emoji y se puede **oír** tocándola.
+  - Cada palabra de la lista tiene su emoji y se puede **oír** tocándola (voz del teléfono).
   - Al encontrarla se pinta de color y PIPI la festeja; al terminar todas hay
     **fiesta 🎉** y se gana **una estrella ⭐**. Cada partida es diferente.
 
@@ -59,6 +57,7 @@ El menú está ordenado por **temas**, cada uno con su color, y cada tema tiene 
 - PIPI es un modelo **3D** (Three.js) hecho a partir de la foto del peluche real: cuerpo de terciopelo gris en forma de huevo, **cuerno de unicornio** rosa con brillantina, orejas de borrego, ojos y nariz bordados y un **corazón de brillantina** que destella.
 - Tiene **expresiones**: parpadeo, ojitos felices, habla, celebración, sorpresa, tristeza, pensativo y dormido. Como el peluche no tiene boca, la boca solo aparece cuando habla o cambia de expresión.
 - Si el teléfono no puede mostrar 3D, se usa un dibujo del mismo PIPI.
+- 🎅 **Gorro de Santa Claus:** en Ajustes → "Sombrero de PIPI" se elige entre el gorro navideño (rojo con borde y bolita de peluche blanco) y el cuerno de unicornio.
 - En **Aprender a leer** y en **Inglés**, PIPI **no dice la respuesta** hasta que pulses **🔊 Escuchar**.
 - Al acertar dice **frases distintas**, en **español e inglés**: "¡Excelente!", "¡Bravo!", "Great job!", "Well done!"…
 

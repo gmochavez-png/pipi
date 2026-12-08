@@ -567,6 +567,100 @@
     horn.rotation.set(0.12, 0, -0.07);
     koala.add(horn);
 
+    /* ---------- Gorro de Santa Claus ----------
+       Cono de terciopelo rojo que se dobla hacia un lado, borde de peluche
+       blanco y bolita blanca en la punta. */
+    function fluffyGeometry(geo, amount, seed) {
+      var p = geo.attributes.position, r = rng(seed), colors = [];
+      var n = new THREE.Vector3();
+      geo.computeVertexNormals();
+      var nrm = geo.attributes.normal;
+      for (var k = 0; k < p.count; k++) {
+        var x = p.getX(k), y = p.getY(k), z = p.getZ(k);
+        var w = Math.sin(x * 41 + 1.3) * Math.sin(y * 37 + 0.7) * Math.sin(z * 43 + 2.1);
+        w += 0.5 * Math.sin(x * 87 + y * 19) * Math.sin(z * 71 + y * 29);
+        var d = amount * (0.6 * w + (r() - 0.5) * 0.6);
+        n.set(nrm.getX(k), nrm.getY(k), nrm.getZ(k));
+        p.setXYZ(k, x + n.x * d, y + n.y * d, z + n.z * d);
+        var shade = 0.94 + 0.06 * w + (r() - 0.5) * 0.05;
+        colors.push(shade, shade, shade);
+      }
+      geo.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    var hat = new THREE.Group();
+    // Con la forma del cuerno (delgado y puntiagudo), un poco más largo.
+    var HAT_H = 1.05, HAT_R = 0.22;
+    var hatPts = [];
+    for (var hp2 = 0; hp2 <= 28; hp2++) {
+      var hf = hp2 / 28;
+      hatPts.push(new THREE.Vector2(HAT_R * Math.pow(1 - hf, 0.9) + 0.045, hf * HAT_H));
+    }
+    var coneGeo = new THREE.LatheGeometry(hatPts, 56);
+    // Doblar la punta hacia un lado, como un gorro de tela.
+    var cp = coneGeo.attributes.position;
+    for (var ci = 0; ci < cp.count; ci++) {
+      var cy = cp.getY(ci), ct = cy / HAT_H;
+      cp.setX(ci, cp.getX(ci) + 0.16 * ct * ct * ct);
+      cp.setY(ci, cy - 0.05 * ct * ct * ct);
+    }
+    coneGeo.computeVertexNormals();
+    var hatRed = new THREE.MeshPhysicalMaterial({
+      color: "#d42a2f",
+      map: velvetTex,
+      bumpMap: velvetTex,
+      bumpScale: 0.012,
+      roughness: 0.85,
+      sheen: 0.8,
+      sheenRoughness: 0.45,
+      sheenColor: new THREE.Color("#ff8a8a")
+    });
+    var cone = new THREE.Mesh(coneGeo, hatRed);
+    cone.castShadow = true;
+    hat.add(cone);
+
+    var furWhite = new THREE.MeshStandardMaterial({
+      color: "#fbfaf6",
+      map: sherpaTex,
+      bumpMap: sherpaTex,
+      bumpScale: 0.02,
+      roughness: 1,
+      vertexColors: true
+    });
+    var brim = new THREE.Mesh(fluffyGeometry(new THREE.TorusGeometry(HAT_R + 0.04, 0.08, 20, 56), 0.02, 13), furWhite);
+    brim.rotation.x = Math.PI / 2;
+    brim.position.y = 0.05;
+    brim.castShadow = true;
+    hat.add(brim);
+
+    var pompom = new THREE.Mesh(fluffyGeometry(new THREE.SphereGeometry(0.1, 32, 24), 0.022, 17), furWhite);
+    pompom.position.set(0.16 + 0.02, HAT_H - 0.05 + 0.04, 0);
+    pompom.castShadow = true;
+    hat.add(pompom);
+
+    hat.position.set(0.02, B * 0.9, 0.1);
+    hat.rotation.set(0.12, 0, -0.07);
+    hat.visible = false;
+    koala.add(hat);
+
+    var accessory = "horn";
+    function setAccessory(name) {
+      accessory = name === "santa" ? "santa" : "horn";
+      hat.visible = accessory === "santa";
+      horn.visible = accessory === "horn";
+      // El gorro es más alto que el cuerno: la cámara se aleja un poco y
+      // mira más arriba para que se vea completo (con la bolita).
+      if (accessory === "santa") {
+        camera.position.set(0, 0.7, 7.7);
+        camera.lookAt(0, 0.56, 0);
+      } else {
+        camera.position.set(0, 0.5, 6.6);
+        camera.lookAt(0, 0.28, 0);
+      }
+    }
+
     /* ---------- Burbujas ? y Zzz ---------- */
     function makeTextSprite(text, color) {
       var canvas = makeCanvas(128);
@@ -825,6 +919,7 @@
       glowHeart: glowHeart,
       setMoodInterval: setMoodInterval,
       setFurColor: setFurColor,
+      setAccessory: setAccessory,
       getFurColor: getFurColor,
       renderer: renderer,
       scene: scene,

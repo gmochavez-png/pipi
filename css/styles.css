@@ -1926,3 +1926,18 @@ input:focus-visible {
 @media (max-width: 370px) {
   .abacus__title-text { display: none; }
 }
+
+/* Sopa de letras 7×7: letras un poco más chicas y la 5.ª palabra a lo ancho. */
+.ws-grid { gap: 3px; padding: 8px; }
+.ws-cell { font-size: clamp(1.3rem, 6.4vw, 2.1rem); }
+.ws-words > .ws-word:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (min-width: 700px) {
+  .ws-grid { max-width: 520px; }
+  .ws-cell { font-size: 2.4rem; }
+}
+@media (max-width: 400px) {
+  .ws-word__btn { gap: 5px; padding: 8px 9px; }
+  .ws-word__emoji { font-size: 20px; }
+  .ws-word__text { font-size: clamp(0.85rem, 3.9vw, 1.05rem); letter-spacing: -0.01em; }
+  .ws-word__listen { width: 18px; height: 18px; }
+}

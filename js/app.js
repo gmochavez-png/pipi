@@ -28,6 +28,7 @@
     name: "",
     expressionRate: "normal",
     furColor: "#a9a7a1",
+    accessory: "santa",
     unlockedSyllableLevel: 1,
     syllableStats: { byLevel: {} }
   };
@@ -46,6 +47,7 @@
           state.furColor = typeof saved.furColor === "string" && /^#[0-9a-fA-F]{6}$/.test(saved.furColor) ? saved.furColor : "#a9a7a1";
           // El gris antiguo se cambia por el gris real del peluche.
           if (state.furColor.toLowerCase() === "#8b93a2") state.furColor = "#a9a7a1";
+          state.accessory = saved.accessory === "horn" ? "horn" : "santa";
           state.unlockedSyllableLevel = (saved.unlockedSyllableLevel >= 1 && saved.unlockedSyllableLevel <= 4) ? saved.unlockedSyllableLevel : 1;
           state.syllableStats = (saved.syllableStats && typeof saved.syllableStats === "object") ? saved.syllableStats : { byLevel: {} };
           if (!state.syllableStats.byLevel) state.syllableStats.byLevel = {};
@@ -63,7 +65,8 @@
         expressionRate: state.expressionRate,
         furColor: state.furColor,
         unlockedSyllableLevel: state.unlockedSyllableLevel,
-        syllableStats: state.syllableStats
+        syllableStats: state.syllableStats,
+        accessory: state.accessory
       }));
     } catch (e) { /* modo privado: no pasa nada */ }
   }
@@ -1208,6 +1211,9 @@
     $$("#rate-chips .chip").forEach(function (c) {
       c.classList.toggle("is-active", c.getAttribute("data-rate") === state.expressionRate);
     });
+    $$("#accessory-chips .chip").forEach(function (c) {
+      c.classList.toggle("is-active", c.getAttribute("data-accessory") === state.accessory);
+    });
     $$("#color-swatches .swatch").forEach(function (s) {
       var col = (s.getAttribute("data-color") || "").toLowerCase();
       s.classList.toggle("is-active", col === (state.furColor || "").toLowerCase());
@@ -1339,6 +1345,16 @@
       });
     });
 
+    $$("#accessory-chips .chip").forEach(function (c) {
+      c.addEventListener("click", function () {
+        state.accessory = c.getAttribute("data-accessory");
+        saveState();
+        if (pipi3d && pipi3d.setAccessory) pipi3d.setAccessory(state.accessory);
+        if (pipi3d && pipi3d.glowHeart) pipi3d.glowHeart(1200);
+        populateSettings();
+      });
+    });
+
     $$("#color-swatches .swatch").forEach(function (s) {
       s.addEventListener("click", function () {
         state.furColor = s.getAttribute("data-color");
@@ -1372,6 +1388,7 @@
     if (pipi3d) {
       pipi3d.setMoodInterval(rateMs());
       pipi3d.setFurColor(state.furColor);
+      if (pipi3d.setAccessory) pipi3d.setAccessory(state.accessory);
     }
 
     var nameInput = $("#name-input");

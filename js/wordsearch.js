@@ -1,7 +1,8 @@
 /* =========================================================
    PIPI · Juego: Sopa de letras
-   - Cuadrícula de 6×6 con letras grandes en mayúscula.
-   - 4 palabras cortas tomadas de "Las palabras" (js/lessons.js).
+   - Cuadrícula de 7×7 con letras grandes en mayúscula.
+   - 5 palabras por partida (de 3 a 7 letras), de una lista propia
+     de animales, frutas, comidas, transportes y cosas.
    - Solo horizontal (➡️) y vertical (⬇️). Nada en diagonal ni al revés.
    - Se juega arrastrando el dedo o tocando la primera y la última letra.
    ========================================================= */
@@ -9,8 +10,8 @@
 (function () {
   "use strict";
 
-  var SIZE = 6;
-  var WORDS_PER_GAME = 4;
+  var SIZE = 7;
+  var WORDS_PER_GAME = 5;
   // Letras de relleno: sin K, W, X, Y, Ñ para no confundir a quien empieza a leer.
   var FILLER = "ABCDEFGHIJLMNOPRSTUV";
   // Colores del marcador de cada palabra encontrada (cápsula y tarjeta).
@@ -41,20 +42,39 @@
     return a;
   }
 
-  /* ---------- Palabras disponibles ---------- */
+  /* ---------- Palabras de la sopa ----------
+     Lista propia (distinta de "Las palabras" de lectura). Se dicen con
+     la voz del teléfono. Máximo 7 letras para que quepan en la cuadrícula. */
+  var WORDS = [
+    // animales
+    ["ratón", "🐭"], ["vaca", "🐮"], ["león", "🦁"], ["tigre", "🐯"], ["cerdo", "🐷"],
+    ["oveja", "🐑"], ["pollo", "🐔"], ["búho", "🦉"], ["abeja", "🐝"], ["rana", "🐸"],
+    ["ballena", "🐋"], ["delfín", "🐬"], ["jirafa", "🦒"], ["camello", "🐫"], ["koala", "🐨"],
+    ["panda", "🐼"], ["zorro", "🦊"], ["lobo", "🐺"],
+    // frutas y comida
+    ["pera", "🍐"], ["piña", "🍍"], ["limón", "🍋"], ["cereza", "🍒"], ["sandía", "🍉"],
+    ["mango", "🥭"], ["pan", "🍞"], ["leche", "🥛"], ["pastel", "🎂"], ["dulce", "🍬"],
+    ["huevo", "🥚"], ["pizza", "🍕"], ["sopa", "🍲"],
+    // transportes
+    ["barco", "⛵"], ["avión", "✈️"], ["cohete", "🚀"], ["carro", "🚗"], ["camión", "🚚"],
+    ["moto", "🏍️"],
+    // naturaleza
+    ["nieve", "❄️"], ["lluvia", "🌧️"], ["rayo", "⚡"], ["fuego", "🔥"], ["hoja", "🍃"],
+    ["rosa", "🌹"], ["planeta", "🪐"],
+    // cosas
+    ["cama", "🛏️"], ["silla", "🪑"], ["reloj", "⏰"], ["llave", "🔑"], ["regalo", "🎁"],
+    ["corona", "👑"], ["tambor", "🥁"], ["piano", "🎹"], ["tijeras", "✂️"], ["gorra", "🧢"],
+    ["botas", "👢"], ["vestido", "👗"], ["dado", "🎲"]
+  ];
+
   function wordPool() {
-    // Todas las palabras de los niveles de "Las palabras" (js/lessons.js).
-    var cats = window.PIPI_LESSONS ? window.PIPI_LESSONS.lectura.categories : {};
     var pool = [];
-    Object.keys(cats).forEach(function (key) {
-      var cat = cats[key];
-      if (cat.group !== "palabras") return;
-      cat.items.forEach(function (item) {
-        var ls = letters(item.big);
-        if (ls.length >= 3 && ls.length <= SIZE) {
-          pool.push({ word: item.big, letters: ls, emoji: item.emoji, say: item.say || item.big, audio: item.audio });
-        }
-      });
+    WORDS.forEach(function (w) {
+      if (!w[1]) return;
+      var ls = letters(w[0]);
+      if (ls.length >= 3 && ls.length <= SIZE) {
+        pool.push({ word: w[0], letters: ls, emoji: w[1], say: w[0], audio: null });
+      }
     });
     return pool;
   }
