@@ -240,8 +240,6 @@
         "</div>" +
       "</div>" +
       '<div class="abacus__foot">' +
-        '<span class="abacus__title">' + icon("abacus") + '<span class="abacus__title-text">Contaste</span></span>' +
-        '<span class="abacus__total" id="abacus-total" aria-live="polite">0</span>' +
         '<button type="button" class="abacus__reset" id="abacus-reset" aria-label="Borrar todo el ábaco">' + icon("refresh") + "Borrar todo</button>" +
       "</div>";
     panel.innerHTML = html;

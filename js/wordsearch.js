@@ -80,10 +80,10 @@
   }
 
   /* ---------- Generar la cuadrícula ---------- */
-  function tryPlace(grid, w) {
+  function tryPlace(grid, w, dir) {
     var len = w.letters.length;
     for (var attempt = 0; attempt < 80; attempt++) {
-      var horizontal = Math.random() < 0.5;
+      var horizontal = dir ? dir === "h" : Math.random() < 0.5;
       var r = Math.floor(Math.random() * (horizontal ? SIZE : SIZE - len + 1));
       var c = Math.floor(Math.random() * (horizontal ? SIZE - len + 1 : SIZE));
       var ok = true;
@@ -108,7 +108,9 @@
       picks.sort(function (a, b) { return b.letters.length - a.letters.length; });
       var grid = [];
       for (var r = 0; r < SIZE; r++) grid.push(new Array(SIZE).fill(null));
-      var all = picks.every(function (w) { return tryPlace(grid, w); });
+      // Mezcla: al menos 2 horizontales y 2 verticales en cada partida.
+      var dirs = shuffle(["h", "h", "v", "v", Math.random() < 0.5 ? "h" : "v"]);
+      var all = picks.every(function (w, i) { return tryPlace(grid, w, dirs[i % dirs.length]); });
       if (!all) continue;
       for (var y = 0; y < SIZE; y++) {
         for (var x = 0; x < SIZE; x++) {

@@ -23,7 +23,7 @@ El menú está ordenado por **temas**, cada uno con su color, y cada tema tiene 
 - **Sumas** y **restas** del 1 al 50, cada una en 3 niveles: hasta 10, hasta 20 y hasta 50.
 - 10 problemas por partida con **3 respuestas grandes** para tocar; si se equivoca, puede intentar otra vez.
 - **Sumas y restas** se cuentan con el ábaco. PIPI dice cómo: "Pon 7 cuentas y luego 3 más" o "Pon 17 cuentas y quita 11".
-- 🧮 **Ábaco:** como un ábaco escolar: marco azul con el abecedario y 5 varillas de 10 cuentas (naranja, verde, azul, amarillo y rojo), hasta 50. Cada toque pasa una cuenta al otro lado y abajo se ve cuántas contó. El botón rojo **"Borrar todo"** regresa todas las cuentas. Se puede ocultar con el botón "Ábaco".
+- 🧮 **Ábaco:** como un ábaco escolar: marco azul con el abecedario y 5 varillas de 10 cuentas (naranja, verde, azul, amarillo y rojo), hasta 50. Cada toque pasa una cuenta al otro lado; el ábaco no dice el total, ella cuenta y elige entre las 3 respuestas. El botón rojo **"Borrar todo"** regresa todas las cuentas. Se puede ocultar con el botón "Ábaco".
 - 🔊 Escuchar lee la operación en voz alta. Al terminar hay fiesta, una estrella y de 1 a 3 estrellas de récord por nivel.
 
 ### 🌎 Inglés básico
@@ -36,7 +36,7 @@ El menú está ordenado por **temas**, cada uno con su color, y cada tema tiene 
 
 ### 🧩 Juegos
 - Sección **Juegos** con su propio menú (se agregan más juegos en `js/games.js`).
-- **Sopa de letras**: cuadrícula de 7×7 con letras grandes y 5 palabras por partida (de 3 a 7 letras), sacadas de una lista propia de 57 palabras: animales, frutas, comidas, transportes, naturaleza y cosas (ratón, jirafa, sandía, cohete, tijeras…). Las palabras van solo de izquierda a derecha ➡️ o de arriba hacia abajo ⬇️.
+- **Sopa de letras**: cuadrícula de 7×7 con letras grandes y 5 palabras por partida (de 3 a 7 letras), sacadas de una lista propia de 57 palabras: animales, frutas, comidas, transportes, naturaleza y cosas (ratón, jirafa, sandía, cohete, tijeras…). Cada partida mezcla palabras horizontales ➡️ y verticales ⬇️ (al menos 2 de cada una).
   - Se juega **arrastrando el dedo** o **tocando la primera y la última letra**.
   - Cada palabra de la lista tiene su emoji y se puede **oír** tocándola (voz del teléfono).
   - Al encontrarla se pinta de color y PIPI la festeja; al terminar todas hay
@@ -57,7 +57,7 @@ El menú está ordenado por **temas**, cada uno con su color, y cada tema tiene 
 - PIPI es un modelo **3D** (Three.js) hecho a partir de la foto del peluche real: cuerpo de terciopelo gris en forma de huevo, **cuerno de unicornio** rosa con brillantina, orejas de borrego, ojos y nariz bordados y un **corazón de brillantina** que destella.
 - Tiene **expresiones**: parpadeo, ojitos felices, habla, celebración, sorpresa, tristeza, pensativo y dormido. Como el peluche no tiene boca, la boca solo aparece cuando habla o cambia de expresión.
 - Si el teléfono no puede mostrar 3D, se usa un dibujo del mismo PIPI.
-- 🎅 **Gorro de Santa Claus:** en Ajustes → "Sombrero de PIPI" se elige entre el gorro navideño (rojo con borde y bolita de peluche blanco) y el cuerno de unicornio.
+- 🎅 **Gorro de Santa Claus:** en Ajustes → "Sombrero de PIPI" se elige entre el gorro navideño (rojo con borde y bolita de peluche blanco) y el cuerno de unicornio. Con el gorro de Santa, la portada y la bienvenida se llenan de **adornos navideños**: pinitos, muñecos de nieve, botas, regalos, renos, guirnalda de luces y nieve que cae.
 - En **Aprender a leer** y en **Inglés**, PIPI **no dice la respuesta** hasta que pulses **🔊 Escuchar**.
 - Al acertar dice **frases distintas**, en **español e inglés**: "¡Excelente!", "¡Bravo!", "Great job!", "Well done!"…
 

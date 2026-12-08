@@ -1350,6 +1350,7 @@
         state.accessory = c.getAttribute("data-accessory");
         saveState();
         if (pipi3d && pipi3d.setAccessory) pipi3d.setAccessory(state.accessory);
+        document.body.classList.toggle("is-xmas", state.accessory === "santa");
         if (pipi3d && pipi3d.glowHeart) pipi3d.glowHeart(1200);
         populateSettings();
       });
@@ -1390,6 +1391,7 @@
       pipi3d.setFurColor(state.furColor);
       if (pipi3d.setAccessory) pipi3d.setAccessory(state.accessory);
     }
+    document.body.classList.toggle("is-xmas", state.accessory === "santa");
 
     var nameInput = $("#name-input");
     if (nameInput) nameInput.value = state.name || "";
