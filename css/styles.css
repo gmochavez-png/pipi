@@ -1795,3 +1795,126 @@ input:focus-visible {
 .math-choice.is-correct { background: #e3f8e8; color: var(--green-ink); box-shadow: inset 0 0 0 3px #34c759; }
 .math-choice.is-wrong { background: #ffeceb; color: var(--red); box-shadow: inset 0 0 0 3px rgba(209, 41, 44, 0.5); animation: shake 0.4s; opacity: 0.7; }
 .math-score { text-align: center; margin-top: 12px; }
+
+/* =========================================================
+   Ábaco de las sumas: marco azul con abecedario, tablero blanco
+   y 5 varillas de 10 cuentas (naranja, verde, azul, amarillo, rojo)
+   ========================================================= */
+.math-tools { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.math-tools .btn[hidden] { display: none; }
+#math-abacus-toggle.is-on { background: var(--orange); color: #fff; }
+.math-visual:empty { display: none; }
+
+.abacus { margin-top: 14px; animation: pop 0.3s var(--spring) both; }
+.abacus[hidden] { display: none; }
+.abacus__frame {
+  padding: 8px 10px 12px 12px;
+  border-radius: 22px;
+  background: linear-gradient(160deg, #5aa8ff, #2f7fe6);
+  box-shadow: 0 10px 24px rgba(30, 100, 210, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -6px 12px rgba(0, 40, 120, 0.12);
+}
+.abacus__abc {
+  margin: 0 0 6px 4px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-shadow: 0 1px 1px rgba(0, 40, 120, 0.25);
+}
+.abacus__body { display: flex; gap: 8px; align-items: stretch; }
+.abacus__board {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 4px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: inset 0 2px 6px rgba(0, 40, 120, 0.15);
+}
+.abacus__side {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-shadow: 0 1px 1px rgba(0, 40, 120, 0.25);
+  overflow: hidden;
+}
+.abacus__row { padding: 2px 0; }
+.abacus__track { position: relative; height: 34px; }
+.abacus__wire {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #e4e8ee, #a9b1bc);
+}
+.abacus__bead {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 24px;
+  height: 30px;
+  margin-top: -15px;
+  padding: 0;
+  border: none;
+  border-radius: 45%;
+  cursor: pointer;
+  --b1: #ffb066; --b2: #ff7a1a; --b3: #c95300;
+  background: radial-gradient(circle at 35% 30%, var(--b1), var(--b2) 55%, var(--b3));
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.22), inset 0 -2px 3px rgba(0, 0, 0, 0.15);
+  transition: transform 0.32s var(--spring), filter 0.2s;
+  touch-action: manipulation;
+}
+.abacus__bead--green  { --b1: #8ff0a6; --b2: #2fd35a; --b3: #12943a; }
+.abacus__bead--blue   { --b1: #8aa6ff; --b2: #2a46d6; --b3: #142a9c; }
+.abacus__bead--yellow { --b1: #fff1a0; --b2: #ffd21f; --b3: #d19d00; }
+.abacus__bead--red    { --b1: #ff8f8f; --b2: #ea2a2a; --b3: #a80f12; }
+.abacus__bead:active { filter: brightness(0.9); }
+.abacus__bead:focus-visible { outline: 3px solid rgba(0, 122, 255, 0.55); outline-offset: 1px; }
+
+.abacus__foot { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 0 2px; }
+.abacus__title { display: inline-flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 800; color: var(--ink-2); }
+.abacus__title .ico-svg { width: 20px; height: 20px; color: var(--blue-ink); }
+.abacus__total {
+  min-width: 60px;
+  padding: 4px 12px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px rgba(47, 127, 230, 0.35);
+  font-size: 26px;
+  font-weight: 900;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.abacus__reset {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.abacus__reset .ico-svg { width: 16px; height: 16px; }
+.abacus__reset:active { transform: scale(0.94); }
+.math-choices { margin-top: 14px; }
+
+@media (min-width: 700px) {
+  .abacus__track { height: 44px; }
+  .abacus__bead { height: 38px; margin-top: -19px; }
+  .abacus__abc { font-size: 18px; }
+  .abacus__side { font-size: 14px; }
+}

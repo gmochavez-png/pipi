@@ -107,11 +107,10 @@
   }
 
   function visualFor(p, level) {
+    // En las sumas se cuenta con el ábaco, así que no hay dibujos arriba.
+    if (p.op === "+") return "";
     if (level === 1) {
       var emoji = FRUITS[Math.floor(Math.random() * FRUITS.length)];
-      if (p.op === "+") {
-        return countPictures(p.a, emoji) + '<span class="visual-op">+</span>' + countPictures(p.b, emoji);
-      }
       // En la resta se ven todas y se tachan las que se quitan.
       return countPictures(p.a, emoji, p.a - p.b);
     }
@@ -216,9 +215,125 @@
     });
     updateScore();
     setMsg(p.op === "+" ? "¿Cuánto es? Junta y cuenta" : "¿Cuánto queda? Quita y cuenta");
+    renderAbacus(p);
     var a = app();
     if (a.expression) a.expression("thinking", 120000);
   }
+
+  /* ---------- Ábaco (solo en las sumas) ----------
+     Una fila de unidades (10 cuentas naranjas) y, desde el nivel 2,
+     una fila de decenas (5 cuentas azules que valen 10 cada una).
+     Cada toque pasa una cuenta al otro lado: así se cuenta de una en una. */
+  var ABACUS_PREF = "pipi.math.abacus";
+  var abacus = { rows: [] };
+
+  function abacusOpen() {
+    try { return localStorage.getItem(ABACUS_PREF) !== "0"; } catch (e) { return true; }
+  }
+
+  function setAbacusOpen(on) {
+    try { localStorage.setItem(ABACUS_PREF, on ? "1" : "0"); } catch (e) {}
+    var panel = $("#math-abacus"), t = $("#math-abacus-toggle");
+    if (panel) panel.hidden = !on;
+    if (t) {
+      t.setAttribute("aria-expanded", on ? "true" : "false");
+      t.classList.toggle("is-on", on);
+    }
+    if (on) layoutAbacus();
+  }
+
+  function renderAbacus(p) {
+    var panel = $("#math-abacus"), toggle = $("#math-abacus-toggle");
+    if (!panel || !toggle) return;
+    var isSum = p.op === "+";
+    toggle.hidden = !isSum;
+    if (!isSum) { panel.hidden = true; return; }
+
+    // 5 varillas de 10 cuentas, con los colores del ábaco de la foto.
+    abacus.rows = ["orange", "green", "blue", "yellow", "red"].map(function (color) {
+      return { key: color, beads: 10, value: 1, count: 0 };
+    });
+
+    var html =
+      '<div class="abacus__frame">' +
+        '<div class="abacus__abc" aria-hidden="true">ABCDEFGHIJKLMNÑOPQ</div>' +
+        '<div class="abacus__body">' +
+          '<div class="abacus__board">';
+    abacus.rows.forEach(function (row, r) {
+      var beads = "";
+      for (var i = 0; i < row.beads; i++) {
+        beads += '<button type="button" class="abacus__bead abacus__bead--' + row.key +
+          '" data-row="' + r + '" data-i="' + i + '" aria-label="Cuenta de la fila ' + (r + 1) + '"></button>';
+      }
+      html +=
+            '<div class="abacus__row">' +
+              '<div class="abacus__track" data-row="' + r + '"><span class="abacus__wire"></span>' + beads + "</div>" +
+            "</div>";
+    });
+    html +=
+          "</div>" +
+          '<div class="abacus__side" aria-hidden="true">RSTUVWXYZ</div>' +
+        "</div>" +
+      "</div>" +
+      '<div class="abacus__foot">' +
+        '<span class="abacus__title">' + icon("abacus") + "Contaste</span>" +
+        '<span class="abacus__total" id="abacus-total" aria-live="polite">0</span>' +
+        '<button type="button" class="abacus__reset" id="abacus-reset">' + icon("refresh") + "Borrar</button>" +
+      "</div>";
+    panel.innerHTML = html;
+
+    Array.prototype.forEach.call(panel.querySelectorAll(".abacus__bead"), function (b) {
+      b.addEventListener("click", function () { tapBead(+b.getAttribute("data-row"), +b.getAttribute("data-i")); });
+    });
+    var reset = $("#abacus-reset");
+    if (reset) reset.addEventListener("click", function () {
+      abacus.rows.forEach(function (row) { row.count = 0; });
+      var a = app();
+      if (a.playSfx) a.playSfx("drop");
+      layoutAbacus();
+    });
+
+    setAbacusOpen(abacusOpen());
+  }
+
+  function tapBead(r, i) {
+    var row = abacus.rows[r];
+    if (!row) return;
+    // Las cuentas contadas están a la derecha (las últimas "count").
+    if (i >= row.beads - row.count) row.count--;
+    else row.count++;
+    var a = app();
+    if (a.playSfx) a.playSfx("drag");
+    layoutAbacus();
+  }
+
+  function layoutAbacus() {
+    var panel = $("#math-abacus");
+    if (!panel || panel.hidden) return;
+    var total = 0;
+    abacus.rows.forEach(function (row, r) {
+      var track = panel.querySelector('.abacus__track[data-row="' + r + '"]');
+      if (!track) return;
+      var beads = track.querySelectorAll(".abacus__bead");
+      var W = track.clientWidth - 8;
+      var gap = 1;
+      // El tamaño de la cuenta se ajusta al ancho, dejando espacio para moverlas.
+      var maxB = 30;
+      var B = Math.max(16, Math.min(maxB, Math.floor((W - 80) / row.beads) - gap));
+      for (var k = 0; k < beads.length; k++) beads[k].style.width = B + "px";
+      for (var i = 0; i < beads.length; i++) {
+        var counted = i >= row.beads - row.count;
+        var x = 4 + (counted ? W - (row.beads - i) * (B + gap) + gap : i * (B + gap));
+        beads[i].style.transform = "translateX(" + x + "px)";
+        beads[i].classList.toggle("is-counted", counted);
+      }
+      total += row.count * row.value;
+    });
+    var t = $("#abacus-total");
+    if (t) t.textContent = total;
+  }
+
+  window.addEventListener("resize", function () { layoutAbacus(); });
 
   function updateScore() {
     var el = $("#math-score");
@@ -288,6 +403,8 @@
     if (back) back.addEventListener("click", open);
     var listen = $("#math-listen");
     if (listen) listen.addEventListener("click", function () { if (game) sayProblem(game.list[game.i]); });
+    var tog = $("#math-abacus-toggle");
+    if (tog) tog.addEventListener("click", function () { setAbacusOpen($("#math-abacus").hidden); });
     var k = $("#koala-math");
     if (k) k.addEventListener("click", function () {
       var a = app();

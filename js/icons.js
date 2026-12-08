@@ -57,6 +57,8 @@
     "face": '<circle ' + S + ' cx="12" cy="12" r="8.6"/><circle fill="currentColor" cx="9" cy="10" r="1.3"/><circle fill="currentColor" cx="15" cy="10" r="1.3"/><path ' + S + ' d="M8.5 14.5c1.9 2 5.1 2 7 0"/>',
     "grid": '<rect ' + S + ' x="3.5" y="3.5" width="17" height="17" rx="4"/><path ' + S + ' stroke-width="1.8" d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/>',
     "plusminus": '<path ' + S + ' stroke-width="2.6" d="M7 3.5v7M3.5 7h7M13.5 17h7M5 19.5 19 4.5"/>',
+    "abacus": '<rect ' + S + ' x="3.5" y="3.5" width="17" height="17" rx="3"/><path ' + S + ' stroke-width="1.6" d="M3.5 9h17M3.5 15h17"/>' +
+      '<circle fill="currentColor" cx="8" cy="9" r="2"/><circle fill="currentColor" cx="12" cy="9" r="2"/><circle fill="currentColor" cx="16" cy="15" r="2"/>',
     "trash": '<path ' + S + ' d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/>'
   };
 

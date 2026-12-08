@@ -22,7 +22,8 @@ El menú está ordenado por **temas**, cada uno con su color, y cada tema tiene 
 ### ➕ Matemáticas
 - **Sumas** y **restas** del 1 al 50, cada una en 3 niveles: hasta 10, hasta 20 y hasta 50.
 - 10 problemas por partida con **3 respuestas grandes** para tocar; si se equivoca, puede intentar otra vez.
-- **Nivel 1:** dibujos para contar (en las restas se tachan los que se quitan). **Niveles 2 y 3:** bloques de decenas (barras azules) y unidades (cuadritos naranjas).
+- **Restas:** en el nivel 1 hay dibujos para contar (se tachan los que se quitan); en los niveles 2 y 3, bloques de decenas y unidades. **Sumas:** se cuenta con el ábaco.
+- 🧮 **Ábaco en las sumas:** como un ábaco escolar: marco azul con el abecedario y 5 varillas de 10 cuentas (naranja, verde, azul, amarillo y rojo), hasta 50. Cada toque pasa una cuenta al otro lado y abajo se ve cuántas contó. Se puede ocultar con el botón "Ábaco".
 - 🔊 Escuchar lee la operación en voz alta. Al terminar hay fiesta, una estrella y de 1 a 3 estrellas de récord por nivel.
 
 ### 🌎 Inglés básico
