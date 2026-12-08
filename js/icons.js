@@ -56,7 +56,8 @@
     "people": '<circle ' + S + ' cx="8.5" cy="7.5" r="3"/><circle ' + S + ' cx="16.5" cy="9" r="2.4"/><path ' + S + ' d="M3 19.5c.4-3.4 2.7-5.5 5.5-5.5s5.1 2.1 5.5 5.5M14 15.3c.8-.6 1.6-.9 2.5-.9 2.2 0 4 1.7 4.4 4.6"/>',
     "face": '<circle ' + S + ' cx="12" cy="12" r="8.6"/><circle fill="currentColor" cx="9" cy="10" r="1.3"/><circle fill="currentColor" cx="15" cy="10" r="1.3"/><path ' + S + ' d="M8.5 14.5c1.9 2 5.1 2 7 0"/>',
     "grid": '<rect ' + S + ' x="3.5" y="3.5" width="17" height="17" rx="4"/><path ' + S + ' stroke-width="1.8" d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/>',
-    "trash":'<path ' + S + ' d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/>'
+    "plusminus": '<path ' + S + ' stroke-width="2.6" d="M7 3.5v7M3.5 7h7M13.5 17h7M5 19.5 19 4.5"/>',
+    "trash": '<path ' + S + ' d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/>'
   };
 
   function svg(name, cls) {

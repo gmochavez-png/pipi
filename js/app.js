@@ -381,6 +381,7 @@
       else if (name === "activity") pipi3d.attach($("#koala-mini"));
       else if (name === "settings") { pipi3d.attach($("#koala-settings")); pipi3d.setExpression("idle"); }
       else if (name === "wordsearch") { pipi3d.attach($("#koala-games")); pipi3d.setExpression("happy", 2000); }
+      else if (name === "mathplay") { pipi3d.attach($("#koala-math")); pipi3d.setExpression("happy", 2000); }
       else pipi3d.hide();
     }
 
@@ -396,6 +397,7 @@
     var b = $("#menu-stars"); if (b) b.textContent = n;
     var c = $("#rewards-stars"); if (c) c.textContent = n;
     var d = $("#games-stars"); if (d) d.textContent = n;
+    var e = $("#math-stars"); if (e) e.textContent = n;
   }
 
   function isDone(mod, cat, idx) {
@@ -1222,6 +1224,7 @@
         else if (go === "rewards") { renderRewards(); show("rewards"); }
         else if (go === "stories") openStories();
         else if (go === "games" && window.PipiGames) window.PipiGames.open();
+        else if (go === "math" && window.PipiMath) { updateStars(); window.PipiMath.open(); }
         else show(go);
       });
     });

@@ -19,6 +19,12 @@ El menú está ordenado por **temas**, cada uno con su color, y cada tema tiene 
 - Al terminar cualquier nivel hay **fiesta 🎉 con copa 🏆**.
 - Las palabras y frases nuevas usan la voz del teléfono hasta que se graben sus audios.
 
+### ➕ Matemáticas
+- **Sumas** y **restas** del 1 al 50, cada una en 3 niveles: hasta 10, hasta 20 y hasta 50.
+- 10 problemas por partida con **3 respuestas grandes** para tocar; si se equivoca, puede intentar otra vez.
+- **Nivel 1:** dibujos para contar (en las restas se tachan los que se quitan). **Niveles 2 y 3:** bloques de decenas (barras azules) y unidades (cuadritos naranjas).
+- 🔊 Escuchar lee la operación en voz alta. Al terminar hay fiesta, una estrella y de 1 a 3 estrellas de récord por nivel.
+
 ### 🌎 Inglés básico
 - **Saludos**: Hello, Thank you, Goodbye…
 - **Colores**: red, blue, green…
@@ -159,6 +165,7 @@ pipi-app/
 ├─ js/chat.js          → chat seguro, Vikidia y juegos del chat
 ├─ js/games.js         → menú de Juegos (aquí se agregan juegos nuevos)
 ├─ js/wordsearch.js    → juego de sopa de letras
+├─ js/math.js          → sumas y restas
 ├─ js/pipi3d.js        → koala 3D (Three.js) y expresiones
 ├─ js/vendor/three.min.js → librería 3D (local, sin conexión)
 ├─ tools/              → scripts para regenerar los audios con ElevenLabs

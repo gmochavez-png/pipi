@@ -81,18 +81,21 @@
           <span class="app-icon app-icon--teal"><span class="ico" data-icon="globe"></span></span>
           <span class="app-tile__label">Inglés</span>
         </button>
+        <button class="app-tile" data-go="math">
+          <span class="app-icon app-icon--green"><span class="ico" data-icon="plusminus"></span><span class="app-badge">Nuevo</span></span>
+          <span class="app-tile__label">Matemáticas</span>
+        </button>
         <button class="app-tile" data-go="stories">
           <span class="app-icon app-icon--pink"><span class="ico" data-icon="books"></span></span>
           <span class="app-tile__label">Cuentos</span>
         </button>
         <button class="app-tile" data-go="games">
-          <span class="app-icon app-icon--blue"><span class="ico" data-icon="puzzle"></span><span class="app-badge">Nuevo</span></span>
+          <span class="app-icon app-icon--blue"><span class="ico" data-icon="puzzle"></span></span>
           <span class="app-tile__label">Juegos</span>
         </button>
-        <button class="chat-row" data-go="chat">
-          <span class="app-icon app-icon--small app-icon--indigo"><span class="ico" data-icon="bubble"></span></span>
-          <span class="chat-row__label">Hablar con PIPI</span>
-          <span class="ico chat-row__chev" data-icon="chevron-right"></span>
+        <button class="app-tile" data-go="chat">
+          <span class="app-icon app-icon--indigo"><span class="ico" data-icon="bubble"></span></span>
+          <span class="app-tile__label">Hablar con PIPI</span>
         </button>
       </nav>
     </section>
@@ -230,6 +233,36 @@
       <ul id="ws-words" class="ws-words"></ul>
     </section>
 
+    <!-- ================= MATEMÁTICAS ================= -->
+    <section id="screen-math" class="screen" aria-label="Matemáticas">
+      <header class="navbar">
+        <button class="nav-back" data-back aria-label="Volver al inicio"><span class="ico" data-icon="chevron-left"></span><span>Inicio</span></button>
+        <span class="nav-trailing star-capsule star-capsule--static"><span class="ico" data-icon="star"></span><span id="math-stars">0</span></span>
+      </header>
+      <h1 class="large-title">Matemáticas</h1>
+      <p class="large-sub">Sumas y restas del 1 al 50</p>
+      <div id="math-grid" class="menu-grid menu-grid--groups"></div>
+    </section>
+
+    <section id="screen-mathplay" class="screen" aria-label="Resolver operación">
+      <header class="navbar">
+        <button class="nav-back" id="math-back" aria-label="Volver a matemáticas"><span class="ico" data-icon="chevron-left"></span><span>Mates</span></button>
+        <h2 id="math-title" class="nav-title">Sumas</h2>
+        <span id="math-progress" class="nav-trailing progress-pill">1 / 10</span>
+      </header>
+      <div class="ws-top">
+        <div id="koala-math" class="koala-games" aria-hidden="true"></div>
+        <p id="math-msg" class="ws-msg" aria-live="polite">¿Cuánto es?</p>
+      </div>
+      <div class="math-card">
+        <div id="math-visual" class="math-visual" aria-hidden="true"></div>
+        <div id="math-eq" class="math-eq"></div>
+        <button id="math-listen" class="btn btn--tinted btn--blue btn--small math-listen"><span class="ico" data-icon="speaker"></span><span>Escuchar</span></button>
+      </div>
+      <div id="math-choices" class="math-choices"></div>
+      <div id="math-score" class="math-score order-score"></div>
+    </section>
+
     <!-- ================= AJUSTES ================= -->
     <section id="screen-settings" class="screen" aria-label="Ajustes">
       <header class="navbar">
@@ -318,6 +351,7 @@
   <script src="js/chat.js"></script>
   <script src="js/wordsearch.js"></script>
   <script src="js/games.js"></script>
+  <script src="js/math.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

@@ -9,7 +9,7 @@
    reciban la versión nueva.
    ========================================================= */
 
-var CACHE = "pipi-v23";
+var CACHE = "pipi-v24";
 
 var APP_FILES = [
   "./",
@@ -22,6 +22,7 @@ var APP_FILES = [
   "./js/chat.js",
   "./js/wordsearch.js",
   "./js/games.js",
+  "./js/math.js",
   "./js/app.js",
   "./js/pipi3d.js",
   "./js/vendor/three.min.js",
