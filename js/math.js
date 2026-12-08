@@ -3,8 +3,8 @@
    - Dos temas (Sumas y Restas), cada uno con 3 niveles:
      hasta 10, hasta 20 y hasta 50.
    - 10 problemas por partida, 3 respuestas grandes para tocar.
-   - Nivel 1: dibujos para contar. Niveles 2 y 3: bloques de
-     decenas (barras) y unidades (cuadritos).
+   - Sumas y restas se cuentan con el ábaco escolar (5 varillas
+     de 10 cuentas).
    - Equivocarse no castiga: se puede volver a intentar.
    ========================================================= */
 
@@ -13,7 +13,6 @@
 
   var ROUND = 10;
   var STORE = "pipi.math.v1";
-  var FRUITS = ["🍎", "🍓", "⭐", "🌸", "🐟", "🦋", "🍪", "🎈"];
 
   var GROUPS = [
     { key: "suma", title: "Sumas", glyph: "+", color: "green", note: "Junta y cuenta", word: "más" },
@@ -82,39 +81,6 @@
       var t = out[j]; out[j] = out[r]; out[r] = t;
     }
     return out;
-  }
-
-  /* ---------- Dibujos para contar ---------- */
-  function countPictures(n, emoji, crossedFrom) {
-    var html = "";
-    for (var i = 0; i < n; i++) {
-      var crossed = crossedFrom !== undefined && i >= crossedFrom;
-      html += '<span class="count-dot' + (crossed ? " is-crossed" : "") + '">' + emoji + "</span>";
-    }
-    return '<span class="count-group">' + html + "</span>";
-  }
-
-  // Bloques: una barra por cada decena y un cuadrito por cada unidad.
-  function blocks(n) {
-    var tens = Math.floor(n / 10), ones = n % 10, html = "";
-    for (var t = 0; t < tens; t++) html += '<span class="block-ten" aria-hidden="true"></span>';
-    if (ones) {
-      html += '<span class="block-ones">';
-      for (var o = 0; o < ones; o++) html += '<span class="block-one"></span>';
-      html += "</span>";
-    }
-    return '<span class="block-group">' + html + "</span>";
-  }
-
-  function visualFor(p, level) {
-    // En las sumas se cuenta con el ábaco, así que no hay dibujos arriba.
-    if (p.op === "+") return "";
-    if (level === 1) {
-      var emoji = FRUITS[Math.floor(Math.random() * FRUITS.length)];
-      // En la resta se ven todas y se tachan las que se quitan.
-      return countPictures(p.a, emoji, p.a - p.b);
-    }
-    return blocks(p.a) + '<span class="visual-op">' + p.op + "</span>" + blocks(p.b);
   }
 
   /* ---------- Menú ---------- */
@@ -194,8 +160,6 @@
     game.missed = false;
     locked = false;
     $("#math-progress").textContent = (game.i + 1) + " / " + game.list.length;
-    $("#math-visual").innerHTML = visualFor(p, game.lv.level);
-    $("#math-visual").className = "math-visual" + (game.lv.level === 1 ? " math-visual--count" : " math-visual--blocks");
     $("#math-eq").innerHTML =
       '<span class="math-num">' + p.a + "</span>" +
       '<span class="math-op">' + p.op + "</span>" +
@@ -214,13 +178,15 @@
       box.appendChild(b);
     });
     updateScore();
-    setMsg(p.op === "+" ? "¿Cuánto es? Junta y cuenta" : "¿Cuánto queda? Quita y cuenta");
+    setMsg(p.op === "+"
+      ? "Pon " + p.a + " cuentas y luego " + p.b + " más"
+      : "Pon " + p.a + " cuentas y quita " + p.b);
     renderAbacus(p);
     var a = app();
     if (a.expression) a.expression("thinking", 120000);
   }
 
-  /* ---------- Ábaco (solo en las sumas) ----------
+  /* ---------- Ábaco (sumas y restas) ----------
      Una fila de unidades (10 cuentas naranjas) y, desde el nivel 2,
      una fila de decenas (5 cuentas azules que valen 10 cada una).
      Cada toque pasa una cuenta al otro lado: así se cuenta de una en una. */
@@ -245,9 +211,7 @@
   function renderAbacus(p) {
     var panel = $("#math-abacus"), toggle = $("#math-abacus-toggle");
     if (!panel || !toggle) return;
-    var isSum = p.op === "+";
-    toggle.hidden = !isSum;
-    if (!isSum) { panel.hidden = true; return; }
+    toggle.hidden = false;
 
     // 5 varillas de 10 cuentas, con los colores del ábaco de la foto.
     abacus.rows = ["orange", "green", "blue", "yellow", "red"].map(function (color) {
@@ -276,9 +240,9 @@
         "</div>" +
       "</div>" +
       '<div class="abacus__foot">' +
-        '<span class="abacus__title">' + icon("abacus") + "Contaste</span>" +
+        '<span class="abacus__title">' + icon("abacus") + '<span class="abacus__title-text">Contaste</span></span>' +
         '<span class="abacus__total" id="abacus-total" aria-live="polite">0</span>' +
-        '<button type="button" class="abacus__reset" id="abacus-reset">' + icon("refresh") + "Borrar</button>" +
+        '<button type="button" class="abacus__reset" id="abacus-reset" aria-label="Borrar todo el ábaco">' + icon("refresh") + "Borrar todo</button>" +
       "</div>";
     panel.innerHTML = html;
 

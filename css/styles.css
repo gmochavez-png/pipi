@@ -34,7 +34,7 @@
   --blue: #007aff;
   --blue-ink: #0064d1;
   --orange: #dd6200;
-  --orange-ink: #b85500;
+  --orange-ink: #9e4800;
   --teal: #1fa3b8;
   --teal-ink: #0f7d8f;
   --pink: #e8306e;
@@ -1893,23 +1893,27 @@ input:focus-visible {
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
+/* Botón "Borrar todo": grande, rojo y con ícono, para que se note. */
 .abacus__reset {
   margin-left: auto;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  min-height: 44px;
-  padding: 0 14px;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 18px 0 14px;
   border: none;
   border-radius: 999px;
-  background: var(--fill);
-  color: var(--ink-2);
-  font-size: 15px;
-  font-weight: 700;
+  background: linear-gradient(160deg, #ff6b6b, #d1292c);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
   cursor: pointer;
+  box-shadow: 0 6px 14px rgba(209, 41, 44, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: transform 0.22s var(--spring), filter 0.15s;
 }
-.abacus__reset .ico-svg { width: 16px; height: 16px; }
-.abacus__reset:active { transform: scale(0.94); }
+.abacus__reset .ico-svg { width: 22px; height: 22px; }
+.abacus__reset:active { transform: scale(0.94); filter: brightness(0.92); }
+.abacus__reset:focus-visible { outline: 3px solid rgba(0, 122, 255, 0.55); outline-offset: 2px; }
 .math-choices { margin-top: 14px; }
 
 @media (min-width: 700px) {
@@ -1917,4 +1921,8 @@ input:focus-visible {
   .abacus__bead { height: 38px; margin-top: -19px; }
   .abacus__abc { font-size: 18px; }
   .abacus__side { font-size: 14px; }
+}
+.abacus__reset { white-space: nowrap; }
+@media (max-width: 370px) {
+  .abacus__title-text { display: none; }
 }
