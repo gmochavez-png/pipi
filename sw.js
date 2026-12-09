@@ -9,7 +9,7 @@
    reciban la versión nueva.
    ========================================================= */
 
-var CACHE = "pipi-v29";
+var CACHE = "pipi-v30";
 
 var APP_FILES = [
   "./",

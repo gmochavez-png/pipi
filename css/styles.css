@@ -2050,3 +2050,10 @@ body.is-xmas .blob--mint { background: #d2efdc; }
   box-shadow: 0 -6px 18px rgba(150, 180, 220, 0.25);
 }
 @media (prefers-reduced-motion: reduce) { .bulb { animation: none !important; } }
+
+/* Ajustes y demás pantallas: ningún bloque se aplasta; la pantalla se desplaza. */
+.screen > * { flex-shrink: 0; }
+.screen > .activity-stage,
+.screen > .chat-log,
+.screen > .story-page { flex-shrink: 1; }
+.segmented .chip { white-space: nowrap; padding: 0 8px; }
